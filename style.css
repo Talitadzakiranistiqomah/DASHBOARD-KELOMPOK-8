@@ -1,0 +1,382 @@
+/* ========================================================= */
+/* Global & Root Variables                                   */
+/* ========================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --primary-color: #4A90E2;
+    --secondary-color: #333;
+    --background-color: #f4f7f9;
+    --sidebar-bg: #2d3e50;
+    --sidebar-link-hover: #4a627a;
+    --card-bg: #ffffff;
+    --text-color: #555;
+    --light-text-color: #aaa;
+    --footer-bg: #2d3e50;
+    --footer-text: #e0e0e0;
+    --success-color: #4CAF50;
+    --danger-color: #f44336;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--background-color);
+    line-height: 1.6;
+    color: var(--text-color);
+}
+
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ========================================================= */
+/* Sidebar Styling                                           */
+/* ========================================================= */
+.sidebar {
+    width: 250px;
+    background-color: var(--sidebar-bg);
+    color: #fff;
+    padding: 20px;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+    position: fixed;
+    height: 100%;
+    z-index: 100;
+}
+
+.sidebar-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.sidebar-header h2 {
+    font-size: 1.8rem;
+    color: #fff;
+    font-weight: 600;
+}
+
+.sidebar-menu {
+    list-style: none;
+}
+
+.sidebar-menu li {
+    margin-bottom: 10px;
+}
+
+.sidebar-menu .menu-item {
+    display: block;
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 15px;
+    border-radius: 8px;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.sidebar-menu .menu-item:hover,
+.sidebar-menu .menu-item.active {
+    background-color: var(--sidebar-link-hover);
+    transform: translateX(5px);
+}
+
+.sidebar-menu .menu-item i {
+    margin-right: 15px;
+    font-size: 1.2rem;
+}
+
+.dropdown-menu-list {
+    list-style: none;
+    padding-left: 30px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+}
+
+.dropdown-menu-list.show {
+    max-height: 200px;
+}
+
+.dropdown-menu-list li a {
+    display: block;
+    padding: 8px 15px;
+    color: #c0c0c0;
+    text-decoration: none;
+    transition: color 0.3s;
+    font-size: 0.95rem;
+}
+
+.dropdown-menu-list li a:hover,
+.dropdown-menu-list li a.active {
+    color: #fff;
+}
+
+/* ========================================================= */
+/* Main Content Styling                                      */
+/* ========================================================= */
+.main-content {
+    margin-left: 250px;
+    flex-grow: 1;
+    padding: 40px;
+}
+
+.main-header {
+    margin-bottom: 30px;
+}
+
+.main-header h1 {
+    font-size: 2.5rem;
+    color: var(--secondary-color);
+    font-weight: 700;
+}
+
+.content-section {
+    background-color: var(--card-bg);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    margin-bottom: 25px;
+}
+
+.content-section h2 {
+    margin-bottom: 25px;
+    color: var(--secondary-color);
+    border-bottom: 2px solid var(--primary-color);
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+/* ========================================================= */
+/* Form & Table Styling                                      */
+/* ========================================================= */
+.form-siswa .form-group {
+    margin-bottom: 20px;
+}
+
+.form-siswa label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 8px;
+    color: var(--secondary-color);
+}
+
+.form-siswa input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-siswa input[type="text"]:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.2);
+}
+
+.search-bar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.search-bar input {
+    flex-grow: 1;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    transition: border-color 0.3s;
+}
+
+.search-bar input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 10px; /* Jarak antar baris */
+}
+
+.data-table thead tr {
+    background-color: var(--primary-color);
+    color: #fff;
+    text-align: left;
+    font-weight: 500;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.data-table th,
+.data-table td {
+    padding: 15px 20px;
+}
+
+.data-table th:first-child {
+    border-top-left-radius: 8px;
+    border-bottom-left-radius: 8px;
+}
+
+.data-table th:last-child {
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+
+.data-table tbody tr {
+    background-color: var(--card-bg);
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.data-table tbody tr:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.action-buttons {
+    white-space: nowrap;
+}
+
+/* ========================================================= */
+/* Buttons Styling                                           */
+/* ========================================================= */
+.btn {
+    padding: 12px 20px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s, transform 0.2s;
+    color: #fff;
+    font-size: 1rem;
+}
+
+.btn i {
+    margin-right: 8px;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+}
+
+.btn-primary:hover {
+    background-color: #3b82d6;
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+}
+
+.btn-secondary:hover {
+    background-color: #5a6268;
+}
+
+.btn-edit {
+    background-color: var(--success-color);
+    margin-right: 5px;
+    padding: 8px 12px;
+    font-size: 0.9rem;
+}
+
+.btn-edit:hover {
+    background-color: #45a049;
+}
+
+.btn-delete {
+    background-color: var(--danger-color);
+    padding: 8px 12px;
+    font-size: 0.9rem;
+}
+
+.btn-delete:hover {
+    background-color: #d32f2f;
+}
+
+/* ========================================================= */
+/* Footer & Responsive Design                                */
+/* ========================================================= */
+.footer {
+    text-align: center;
+    padding: 15px;
+    background-color: var(--footer-bg);
+    color: var(--footer-text);
+    font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+    .dashboard-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: static;
+        padding: 15px;
+        box-shadow: none;
+    }
+
+    .sidebar-header {
+        margin-bottom: 15px;
+    }
+
+    .sidebar-menu {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .sidebar-menu li {
+        margin: 5px;
+    }
+
+    .sidebar-menu .menu-item {
+        text-align: center;
+        padding: 10px;
+    }
+    
+    .sidebar-menu .menu-item i {
+        display: block;
+        margin: 0;
+        margin-bottom: 5px;
+    }
+
+    .dropdown-menu-list {
+        display: none;
+        position: absolute;
+        width: 100%;
+        background-color: var(--sidebar-bg);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        z-index: 10;
+        padding-left: 0;
+    }
+    
+    .dropdown-menu-list.show {
+        display: block;
+    }
+    
+    .main-content {
+        margin-left: 0;
+        padding: 20px;
+    }
+
+    .main-header h1 {
+        font-size: 2rem;
+        text-align: center;
+    }
+}
